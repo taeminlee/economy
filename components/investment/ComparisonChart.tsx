@@ -53,7 +53,7 @@ export default function ComparisonChart({ data, scenarios }: ComparisonChartProp
     processedData.forEach((point) => {
       enabledScenarios.forEach((scenario) => {
         if (scenario.type === 'variable') {
-          const range = point[`${scenario.id}_range`];
+          const range = point[`${scenario.id}_range`] as [number, number] | undefined;
           if (range) {
             minValue = Math.min(minValue, range[0]);
             maxValue = Math.max(maxValue, range[1]);
