@@ -61,7 +61,7 @@ export default function DataInspector() {
             </li>
             <li>
               데이터 기간이 길수록 더 많은 경제 위기와 호황을 포함하므로, 
-              <strong>10년 윈도우 수</strong>가 많을수록 더 신뢰도 높은 '중간값'을 보여줍니다.
+              <strong>10년 윈도우 수</strong>가 많을수록 더 신뢰도 높은 &apos;중간값&apos;을 보여줍니다.
             </li>
           </ul>
         </div>

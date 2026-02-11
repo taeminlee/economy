@@ -1,6 +1,5 @@
 import {
   calculateCompoundGrowth,
-  generateMockHistoricalData,
   calculateSlidingWindow,
 } from '@/lib/financial-calculations';
 import {

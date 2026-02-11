@@ -27,7 +27,7 @@ export default function ComparisonChart({ data, scenarios }: ComparisonChartProp
 
   // Pre-process data to include range arrays for Area components
   const processedData = data.map(point => {
-    const newPoint: any = { ...point };
+    const newPoint: ChartDataPoint & Record<string, unknown> = { ...point };
     scenarios.forEach(s => {
       if (s.type === 'variable') {
         const minKey = `${s.id}_min` as keyof ChartDataPoint;
