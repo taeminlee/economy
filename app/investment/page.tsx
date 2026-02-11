@@ -12,8 +12,8 @@ import type { Scenario } from '@/types';
 const initialScenarios: Scenario[] = [
   {
     id: 'inflation',
-    name: '물가 상승률',
-    description: '10년 평균 2.5%',
+    name: '물가 상승률 (실제)',
+    description: '지난 10년(2015-2025) 실제 추세',
     color: CHART_COLORS.inflation,
     enabled: false,
     type: 'baseline',
@@ -45,7 +45,7 @@ const initialScenarios: Scenario[] = [
   {
     id: 'bond',
     name: '개인투자용 국채 ⭐',
-    description: '10년물, 복리 3.69%',
+    description: '10년물, 복리 3.52% (+1.00%)',
     color: CHART_COLORS.bond,
     enabled: false,
     type: 'fixed',

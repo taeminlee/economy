@@ -1,10 +1,10 @@
 // Economic constants
-export const INFLATION_RATE = 0.025; // 2.5% average (last 10 years)
+export const INFLATION_RATE = 0.021; // 2.1% (2025 latest)
 export const MIN_WAGE_GROWTH = 0.045; // 4.5% average (last 10 years)
-export const SAVINGS_RATE = 0.0325; // 3.25% average bank deposit rate
-export const BOND_BASE_RATE = 0.0300; // 3.00% base rate
-export const BOND_PREMIUM_RATE = 0.0069; // 0.69% premium rate
-export const BOND_TOTAL_RATE = BOND_BASE_RATE + BOND_PREMIUM_RATE; // 3.69% total
+export const SAVINGS_RATE = 0.0300; // 3.00% (Base rate 2.50% + spread)
+export const BOND_BASE_RATE = 0.0352; // 3.52% (Personal Investment Bond 10-year Coupon)
+export const BOND_PREMIUM_RATE = 0.0100; // 1.00% Additional Rate (Held to maturity)
+export const BOND_TOTAL_RATE = BOND_BASE_RATE + BOND_PREMIUM_RATE; // 4.52% Total
 
 // Initial investment amount (normalized)
 export const INITIAL_INVESTMENT = 100;

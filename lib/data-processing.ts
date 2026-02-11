@@ -11,6 +11,7 @@ import {
   BOND_TOTAL_RATE,
 } from '@/lib/constants';
 import historicalMarketData from '@/data/historical-market-data.json';
+import cpiData from '@/data/korea-cpi-2015-2025.json';
 
 export function getMarketDataStats() {
   const assets = [
@@ -54,7 +55,24 @@ export function generateChartData() {
 
   // Calculate fixed scenarios
   const cashValues = Array(SIMULATION_YEARS + 1).fill(INITIAL_INVESTMENT);
-  const inflationValues = calculateCompoundGrowth(INITIAL_INVESTMENT, INFLATION_RATE, SIMULATION_YEARS);
+  // Replaced smooth inflation with historical CPI trend (2015-2025 mapped to 0-10 years)
+  // Base year (Year 0) = CPI index at 2015 (normalized to 100)
+  // Year N = CPI index at (2015 + N) / CPI 2015 * 100
+  const startCPI = cpiData.cpi_index[0]; // 94.9 (2015)
+  const inflationValues = years.map(year => {
+    // If year exceeds our data range (0-10), project using last known inflation rate or simply clamp
+    // Our data has 11 points (0 to 10), so it fits perfectly for SIMULATION_YEARS=10
+    const currentIndex = cpiData.cpi_index[year];
+    if (currentIndex !== undefined) {
+      return (currentIndex / startCPI) * INITIAL_INVESTMENT; 
+    }
+    // Fallback if simulation years > 10, project using last inflation rate
+    const lastIndex = cpiData.cpi_index[cpiData.cpi_index.length - 1];
+    const lastRate = cpiData.inflation_rate[cpiData.inflation_rate.length - 1] / 100;
+    const additionalYears = year - (cpiData.cpi_index.length - 1);
+    return (lastIndex / startCPI) * INITIAL_INVESTMENT * Math.pow(1 + lastRate, additionalYears);
+  });
+  
   const minWageValues = calculateCompoundGrowth(INITIAL_INVESTMENT, MIN_WAGE_GROWTH, SIMULATION_YEARS);
   const savingsValues = calculateCompoundGrowth(INITIAL_INVESTMENT, SAVINGS_RATE, SIMULATION_YEARS);
   const bondValues = calculateCompoundGrowth(INITIAL_INVESTMENT, BOND_TOTAL_RATE, SIMULATION_YEARS);
